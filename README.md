@@ -9,7 +9,7 @@
   <br />
 
 <div align="center">
-  <img src="public/logo.png" width="120" height="120" />
+  <img src="readme-assets/readme-logo.png" width="120" height="120" />
   <br />
   <br />
 
@@ -55,7 +55,14 @@
 
 ## <a id="tech"></a> 🛠️ Tech
 
-`Next.js` · `TypeScript` · `Tailwind CSS` · `Framer Motion` · `Shadcn/UI` · `Lucide React` · `Lenis`
+- `Next.js`: app framework and routing
+- `TypeScript`: type safe code
+- `Tailwind CSS`: styling
+- `Framer Motion`: animations and transitions
+- `Shadcn/UI`: ready-made interface components
+- `Lucide React`: icons
+- `Lenis`: smooth scrolling
+- `next-themes`: dark and light theme switching
 
 ## <a id="setup"></a> 🚀 Setup
 
@@ -93,5 +100,5 @@ This project is licensed under the MIT License. See the [LICENSE](LICENSE) file 
 #
 
 <p align="center">
-  <sub>❤️ Developed by "Mustafa TAŞAL" (kintaro)</sub>
+  <sub>❤️ Mustafa TAŞAL (kintaro)</sub>
 </p>

@@ -9,7 +9,7 @@
   <br />
 
 <div align="center">
-  <img src="public/logo.png" width="120" height="120" />
+  <img src="readme-assets/readme-logo.png" width="120" height="120" />
   <br />
   <br />
 
@@ -55,7 +55,14 @@
 
 ## <a id="tech"></a> 🛠️ Teknolojiler
 
-`Next.js` · `TypeScript` · `Tailwind CSS` · `Framer Motion` · `Shadcn/UI` · `Lucide React` · `Lenis`
+- `Next.js`: uygulama çatısı ve yönlendirme
+- `TypeScript`: tür güvenli kod
+- `Tailwind CSS`: stil
+- `Framer Motion`: animasyonlar ve geçişler
+- `Shadcn/UI`: hazır arayüz bileşenleri
+- `Lucide React`: simgeler
+- `Lenis`: akıcı kaydırma
+- `next-themes`: koyu ve açık tema geçişi
 
 ## <a id="setup"></a> 🚀 Kurulum
 
@@ -93,5 +100,5 @@ Bu proje MIT Lisansı altında lisanslanmıştır. Detaylar için [LICENSE](LICE
 #
 
 <p align="center">
-  <sub>❤️ Developed by "Mustafa TAŞAL" (kintaro)</sub>
+  <sub>❤️ Mustafa TAŞAL (kintaro)</sub>
 </p>
