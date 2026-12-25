@@ -1,6 +1,7 @@
 "use client";
 
-import { useTransform, useScroll, useSpring, motion } from "framer-motion";
+import { useTransform, useScroll, useSpring } from "framer-motion";
+import * as m from "framer-motion/m";
 import React, { useRef, useState, useEffect, useCallback } from "react";
 import Image from "next/image";
 import { useLanguage } from "@/providers/language-provider";
@@ -126,7 +127,7 @@ export default function Projects() {
                         </div>
                     </>
                 ) : (
-                    <motion.div
+                    <m.div
                         ref={horizontalContainerRef}
                         style={{ x: smoothX }}
                         className="flex px-container w-max items-center"
@@ -179,7 +180,7 @@ export default function Projects() {
                                 {dict.projectsEndText}
                             </h3>
                         </div>
-                    </motion.div>
+                    </m.div>
                 )}
             </div>
 

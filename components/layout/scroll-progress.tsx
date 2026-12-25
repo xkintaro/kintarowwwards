@@ -1,6 +1,7 @@
 "use client";
 
-import { motion, useScroll, useSpring } from "framer-motion";
+import { useScroll, useSpring } from "framer-motion";
+import * as m from "framer-motion/m";
 import { cn } from "@/lib/utils";
 
 interface ScrollProgressProps {
@@ -17,7 +18,7 @@ export default function ScrollProgress({ className }: ScrollProgressProps) {
     });
 
     return (
-        <motion.div
+        <m.div
             className={cn(
                 "fixed top-0 left-0 right-0 h-1 bg-primary origin-left z-99999",
                 className

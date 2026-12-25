@@ -1,6 +1,6 @@
 import "./globals.css";
 import { ThemeProvider } from "@/providers/theme-provider";
-import { CustomCursor } from "@/components/layout/custom-cursor";
+import { LazyCursor } from "@/components/layout/lazy-cursor";
 import { NotFoundContent } from "@/components/sections/not-found-content";
 import enDict from "@/dictionaries/en.json";
 
@@ -21,7 +21,7 @@ export default function RootNotFound() {
           defaultTheme="dark"
           enableSystem={false}
         >
-          <CustomCursor />
+          <LazyCursor />
           <NotFoundContent dict={enDict} />
         </ThemeProvider>
       </body>

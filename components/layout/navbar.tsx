@@ -2,7 +2,8 @@
 
 import React, { useState, useEffect, useRef, useMemo, useCallback, useId } from "react";
 import Link from "next/link";
-import { motion, AnimatePresence, useScroll, useTransform, useMotionTemplate } from "framer-motion";
+import { AnimatePresence, useScroll, useTransform, useMotionTemplate } from "framer-motion";
+import * as m from "framer-motion/m";
 import { Menu, X } from "lucide-react";
 import LanguageSwitcher from "@/components/widgets/language-switcher";
 import ThemeSwitcher from "@/components/widgets/theme-switcher";
@@ -183,7 +184,7 @@ export default function Navbar() {
   }, [lenis, dimensions.scrollHeight, dimensions.screenWidth]);
 
   return (
-    <motion.header
+    <m.header
       ref={headerRef}
       role={isMobileMenuOpen ? "dialog" : undefined}
       aria-modal={isMobileMenuOpen ? true : undefined}
@@ -196,7 +197,7 @@ export default function Navbar() {
     >
       <div ref={dummyRef} className="container invisible absolute pointer-events-none -z-50" />
 
-      <motion.div
+      <m.div
         style={{
           opacity: bgOpacity,
           backdropFilter,
@@ -205,7 +206,7 @@ export default function Navbar() {
         className="absolute inset-0 bg-background/75 border-b border-border/40 -z-10 pointer-events-none"
       />
 
-      <motion.nav
+      <m.nav
         style={{
           maxWidth: navMaxWidth,
         }}
@@ -256,11 +257,11 @@ export default function Navbar() {
             {isMobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
           </button>
         </div>
-      </motion.nav>
+      </m.nav>
 
       <AnimatePresence>
         {isMobileMenuOpen && (
-          <motion.div
+          <m.div
             ref={mobileMenuRef}
             id={mobileMenuId}
             initial={{ opacity: 0 }}
@@ -275,7 +276,7 @@ export default function Navbar() {
             <div className="flex flex-col flex-1 pt-24 sm:pt-32 pb-24 sm:pb-12 px-container overflow-y-auto relative z-10">
               <ul className="flex flex-col gap-6 sm:gap-8">
                 {navLinks.map((link, i) => (
-                  <motion.li
+                  <m.li
                     key={link.name}
                     initial={{ opacity: 0, x: -30 }}
                     animate={{ opacity: 1, x: 0 }}
@@ -294,11 +295,11 @@ export default function Navbar() {
                         {link.name}
                       </span>
                     </Link>
-                  </motion.li>
+                  </m.li>
                 ))}
               </ul>
 
-              <motion.div
+              <m.div
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.5 }}
@@ -308,11 +309,11 @@ export default function Navbar() {
                   <LanguageSwitcher />
                   <ThemeSwitcher />
                 </div>
-              </motion.div>
+              </m.div>
             </div>
-          </motion.div>
+          </m.div>
         )}
       </AnimatePresence>
-    </motion.header>
+    </m.header>
   );
 }

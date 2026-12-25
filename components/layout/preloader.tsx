@@ -1,7 +1,8 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { AnimatePresence } from "framer-motion";
+import * as m from "framer-motion/m";
 import Image from "next/image";
 
 export function Preloader() {
@@ -24,7 +25,7 @@ export function Preloader() {
     return (
         <AnimatePresence>
             {isLoading && (
-                <motion.div
+                <m.div
                     key="preloader"
                     initial={{ y: 0 }}
                     exit={{
@@ -33,7 +34,7 @@ export function Preloader() {
                     }}
                     className="fixed inset-0 z-99999 flex flex-col items-center justify-center bg-background pointer-events-auto"
                 >
-                    <motion.div
+                    <m.div
                         initial={{ opacity: 0, scale: 0.8, filter: "blur(10px)" }}
                         animate={{ opacity: 1, scale: 1, filter: "blur(0px)" }}
                         exit={{ opacity: 0, scale: 0.9, filter: "blur(10px)", transition: { duration: 0.4 } }}
@@ -41,7 +42,7 @@ export function Preloader() {
                         className="relative z-10 flex flex-col items-center gap-8"
                     >
                         <div className="relative flex items-center justify-center w-36 h-36">
-                            <motion.svg
+                            <m.svg
                                 animate={{ rotate: 360 }}
                                 transition={{ duration: 12, ease: "linear", repeat: Infinity }}
                                 viewBox="0 0 100 100"
@@ -55,9 +56,9 @@ export function Preloader() {
                                     strokeDasharray="2 6"
                                     className="text-muted-foreground"
                                 />
-                            </motion.svg>
+                            </m.svg>
 
-                            <motion.svg
+                            <m.svg
                                 viewBox="0 0 100 100"
                                 className="absolute inset-0 w-full h-full -rotate-90"
                             >
@@ -68,7 +69,7 @@ export function Preloader() {
                                     strokeWidth="1"
                                     className="text-border/30"
                                 />
-                                <motion.circle
+                                <m.circle
                                     cx="50" cy="50" r="46"
                                     fill="none"
                                     stroke="currentColor"
@@ -79,7 +80,7 @@ export function Preloader() {
                                     transition={{ duration: 2, ease: [0.65, 0, 0.35, 1] }}
                                     className="text-primary"
                                 />
-                            </motion.svg>
+                            </m.svg>
 
                             <div className="absolute inset-3 rounded-full border border-border/50 bg-secondary/5 backdrop-blur-md" />
 
@@ -93,8 +94,8 @@ export function Preloader() {
                             />
                         </div>
 
-                    </motion.div>
-                </motion.div>
+                    </m.div>
+                </m.div>
             )}
         </AnimatePresence>
     );

@@ -2,7 +2,8 @@
 
 import { useRef, useState, useCallback } from "react";
 import Image from "next/image";
-import { useInView, useScroll, useTransform, useMotionTemplate, motion } from "framer-motion";
+import { useInView, useScroll, useTransform, useMotionTemplate } from "framer-motion";
+import * as m from "framer-motion/m";
 import { useLanguage } from "@/providers/language-provider";
 import { ArrowRight, Mouse } from "lucide-react";
 import { ContactModal } from "@/components/modals/contact-modal";
@@ -64,7 +65,7 @@ export default function Hero() {
         >
             <InteractiveParticles visibilityRef={markerRef} />
 
-            <motion.div
+            <m.div
                 style={{ opacity }}
                 className={cn(
                     "absolute top-0 right-6 sm:right-12 md:right-16 lg:right-24 xl:right-36 2xl:right-48 bottom-0 h-full w-55 sm:w-65 md:w-85 lg:w-100 xl:w-110 2xl:w-120 flex gap-3 sm:gap-4 px-2 overflow-hidden z-5 pointer-events-none select-none opacity-[0.22] dark:opacity-[0.28] mix-blend-luminosity",
@@ -107,9 +108,9 @@ export default function Hero() {
 
                 <div className="absolute inset-0 bg-linear-to-t from-background via-transparent to-background pointer-events-none z-10" />
                 <div className="absolute inset-0 bg-linear-to-r from-background via-transparent to-transparent pointer-events-none z-10" />
-            </motion.div>
+            </m.div>
 
-            <motion.div
+            <m.div
                 style={{ opacity, scale, y, filter }}
                 className="relative z-20 flex-1 flex flex-col gap-6 sm:gap-8 xl:gap-12 justify-end w-full h-full will-change-[opacity,transform,filter]"
             >
@@ -173,7 +174,7 @@ export default function Hero() {
                     </div>
                 </div>
 
-            </motion.div>
+            </m.div>
 
             <ContactModal open={contactOpen} onOpenChange={setContactOpen} />
         </section>

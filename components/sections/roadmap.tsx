@@ -1,7 +1,8 @@
 "use client";
 
 import { useRef } from "react";
-import { motion, useScroll, useSpring, useTransform } from "framer-motion";
+import { useScroll, useSpring, useTransform } from "framer-motion";
+import * as m from "framer-motion/m";
 import { cn } from "@/lib/utils";
 import { BlurReveal } from "@/components/effects/blur-reveal";
 import { useLanguage } from "@/providers/language-provider";
@@ -30,14 +31,14 @@ export default function Roadmap() {
             <div className="absolute top-1/4 left-0 w-full max-w-lg h-[500px] bg-primary/5 blur-[120px] rounded-full pointer-events-none -translate-x-1/2" />
             <div className="absolute bottom-1/4 right-0 w-full max-w-lg h-[500px] bg-primary/5 blur-[120px] rounded-full pointer-events-none translate-x-1/2" />
 
-            <motion.div
+            <m.div
                 style={{ y: yBackground }}
                 className="absolute top-0 left-0 right-0 bottom-0 pointer-events-none flex items-center justify-center opacity-[0.02] z-0 overflow-hidden"
             >
                 <div className="text-[20vw] font-black tracking-tighter uppercase whitespace-nowrap">
                     {dict.title.roadmap}
                 </div>
-            </motion.div>
+            </m.div>
 
             <div className="container mx-auto px-container max-w-6xl relative z-10">
 
@@ -64,7 +65,7 @@ export default function Roadmap() {
                 <div className="relative">
                     <div className="absolute left-6 md:left-1/2 top-0 bottom-0 w-px bg-border/40 -translate-x-1/2" />
 
-                    <motion.div
+                    <m.div
                         style={{ scaleY, originY: 0 }}
                         className="absolute left-6 md:left-1/2 top-0 bottom-0 w-[2px] bg-linear-to-b from-primary via-primary to-transparent shadow-[0_0_10px_rgba(var(--primary),0.5)] -translate-x-1/2 z-10"
                     />

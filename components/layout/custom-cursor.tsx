@@ -1,7 +1,8 @@
 "use client";
 
 import { useEffect, useState, useRef } from "react";
-import { motion, useMotionValue, useSpring } from "framer-motion";
+import { useMotionValue, useSpring } from "framer-motion";
+import * as m from "framer-motion/m";
 import { cn } from "@/lib/utils";
 
 export function CustomCursor() {
@@ -74,7 +75,7 @@ export function CustomCursor() {
     if (!isEnabled) return null;
 
     return (
-        <motion.div
+        <m.div
             className="fixed top-0 left-0 pointer-events-none hidden md:flex items-center justify-center mix-blend-difference"
             style={{
                 x: cursorXSpring,
@@ -85,7 +86,7 @@ export function CustomCursor() {
                 zIndex: 999999,
             }}
         >
-            <motion.div
+            <m.div
                 className={cn(
                     "rounded-full flex items-center justify-center transition-colors duration-300",
                     isHovering ? "bg-white" : "bg-transparent border border-white/50"
@@ -96,7 +97,7 @@ export function CustomCursor() {
                 }}
                 transition={{ duration: 0.3, ease: "easeOut" }}
             >
-                <motion.div
+                <m.div
                     className="w-1.5 h-1.5 rounded-full bg-white"
                     animate={{
                         scale: isHovering ? 0 : 1,
@@ -104,7 +105,7 @@ export function CustomCursor() {
                     }}
                     transition={{ duration: 0.2 }}
                 />
-            </motion.div>
-        </motion.div>
+            </m.div>
+        </m.div>
     );
 }

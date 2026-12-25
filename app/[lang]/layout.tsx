@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import "../globals.css";
 import SmoothScroll from "@/providers/smooth-scroll-provider";
 import { ThemeProvider } from "@/providers/theme-provider";
+import { MotionProvider } from "@/providers/motion-provider";
 import { LanguageProvider } from "@/providers/language-provider";
 import { Preloader } from "@/components/layout/preloader";
 import { CustomCursor } from "@/components/layout/custom-cursor";
@@ -47,12 +48,14 @@ export default async function LangLayout({
             defaultTheme="dark"
             enableSystem={false}
           >
-            <CustomCursor />
-            <Preloader />
-            <SmoothScroll>
-              <Navbar />
-              {children}
-            </SmoothScroll>
+            <MotionProvider>
+              <CustomCursor />
+              <Preloader />
+              <SmoothScroll>
+                <Navbar />
+                {children}
+              </SmoothScroll>
+            </MotionProvider>
           </ThemeProvider>
         </LanguageProvider>
       </body>

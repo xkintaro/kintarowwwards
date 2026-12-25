@@ -1,7 +1,7 @@
 "use client";
 
 import { ReactNode } from "react";
-import { motion } from "framer-motion";
+import * as m from "framer-motion/m";
 import { cn } from "@/lib/utils";
 
 interface BlurRevealProps {
@@ -16,7 +16,7 @@ export function BlurReveal({
     delay = 0,
 }: BlurRevealProps) {
     return (
-        <motion.div
+        <m.div
             initial={{ opacity: 0, filter: "blur(15px)", y: 30 }}
             whileInView={{ opacity: 1, filter: "blur(0px)", y: 0 }}
             viewport={{ once: false, margin: "-60px" }}
@@ -24,6 +24,6 @@ export function BlurReveal({
             className={cn("will-change-[opacity,filter,transform]", className)}
         >
             {children}
-        </motion.div>
+        </m.div>
     );
 }
