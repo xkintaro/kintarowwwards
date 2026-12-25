@@ -1,7 +1,7 @@
 "use client";
 
-import { motion, useTransform, useScroll, useSpring } from "framer-motion";
-import React, { useRef, useState, useEffect } from "react";
+import { useTransform, useScroll, useSpring, motion } from "framer-motion";
+import React, { useRef, useState, useEffect, useCallback } from "react";
 import Image from "next/image";
 import { useLanguage } from "@/providers/language-provider";
 import { useMediaQuery, BREAKPOINTS } from "@/hooks/use-media-query";
@@ -37,10 +37,13 @@ export default function Projects() {
                 const range = totalWidth - viewportW;
                 const safeRange = range > 0 ? range : 0;
 
-                setMeasurements({
-                    scrollRange: safeRange,
-                    dynamicHeight: `${safeRange + window.innerHeight}px`,
-                });
+                const dynamicHeight = `${safeRange + window.innerHeight}px`;
+
+                setMeasurements((prev) =>
+                    prev.scrollRange === safeRange && prev.dynamicHeight === dynamicHeight
+                        ? prev
+                        : { scrollRange: safeRange, dynamicHeight }
+                );
             }
         };
 
@@ -69,10 +72,10 @@ export default function Projects() {
     const x = useTransform(scrollYProgress, [0, 1], [0, -measurements.scrollRange]);
     const smoothX = useSpring(x, { stiffness: 400, damping: 60, restDelta: 0.5 });
 
-    const handleOpenProject = (project: ProjectItem) => {
+    const handleOpenProject = useCallback((project: ProjectItem) => {
         setSelectedProject(project);
         setIsModalOpen(true);
-    };
+    }, []);
 
     return (
         <section
@@ -117,7 +120,7 @@ export default function Projects() {
                                 <ProjectCard
                                     key={project.id}
                                     project={project}
-                                    onClick={() => handleOpenProject(project)}
+                                    onOpen={handleOpenProject}
                                 />
                             ))}
                         </div>
@@ -167,7 +170,7 @@ export default function Projects() {
                             <ProjectCard
                                 key={project.id}
                                 project={project}
-                                onClick={() => handleOpenProject(project)}
+                                onOpen={handleOpenProject}
                             />
                         ))}
 
@@ -189,7 +192,7 @@ export default function Projects() {
     );
 }
 
-const ProjectCard = React.memo(function ProjectCard({ project, onClick }: { project: ProjectItem; onClick?: () => void }) {
+const ProjectCard = React.memo(function ProjectCard({ project, onOpen }: { project: ProjectItem; onOpen: (project: ProjectItem) => void }) {
     return (
         <BlurReveal>
             <div
@@ -230,7 +233,7 @@ const ProjectCard = React.memo(function ProjectCard({ project, onClick }: { proj
                 </div>
                 <button
                     type="button"
-                    onClick={onClick}
+                    onClick={() => onOpen(project)}
                     aria-label={project.title}
                     aria-haspopup="dialog"
                     className="absolute inset-0 z-20 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring"

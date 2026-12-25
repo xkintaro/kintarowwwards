@@ -2,7 +2,6 @@
 
 import { createContext, useContext, useMemo } from "react";
 import type { Locale } from "@/lib/i18n";
-import { deepMerge } from "@/lib/utils";
 import type { DictionaryType, ContentLanguageType, SharedDataType } from "@/lib/loaders";
 
 export type ContentType = SharedDataType & ContentLanguageType;
@@ -24,13 +23,13 @@ interface LanguageProviderProps {
 }
 
 export function LanguageProvider({ children, lang, dictionary, contents, shared }: LanguageProviderProps) {
-    const content = useMemo(
-        () => deepMerge(shared, contents),
-        [contents, shared],
+    const value = useMemo(
+        () => ({ language: lang, dict: dictionary, content: { ...shared, ...contents } }),
+        [lang, dictionary, contents, shared],
     );
 
     return (
-        <LanguageContext.Provider value={{ language: lang, dict: dictionary, content }}>
+        <LanguageContext.Provider value={value}>
             {children}
         </LanguageContext.Provider>
     );
