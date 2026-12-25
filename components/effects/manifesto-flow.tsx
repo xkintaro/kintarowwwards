@@ -12,7 +12,7 @@ export default function ManifestoFlow({ reverse = false }: { reverse?: boolean }
   const manifestoItems = content?.manifesto || [];
 
   return (
-    <div className="relative w-full overflow-hidden border-y border-border/50 py-10 select-none pointer-events-none bg-background/50 backdrop-blur-sm">
+    <div className="relative isolate w-full overflow-hidden border-y border-border/50 py-10 select-none pointer-events-none bg-background/50">
 
       <div className="absolute left-0 top-0 bottom-0 w-24 md:w-40 bg-linear-to-r from-background to-transparent z-10 pointer-events-none" />
 
@@ -20,31 +20,20 @@ export default function ManifestoFlow({ reverse = false }: { reverse?: boolean }
 
       <div className="flex w-full overflow-hidden marquee-track pointer-events-auto">
 
-        <div className={`animate-scroll flex min-w-full shrink-0 items-center justify-around gap-8 pr-8 xl:gap-16 xl:pr-16 ${reverse ? 'direction-reverse' : ''}`}>
-          {manifestoItems.map((item: string, index: number) => (
-            <div key={`t1-${index}`} className="flex items-center gap-8 xl:gap-16">
-              <span
-                className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl xl:text-8xl font-bold uppercase text-foreground/25 whitespace-nowrap"
-              >
-                {item}
-              </span>
-              <Separator />
-            </div>
-          ))}
-        </div>
-
-        <div className={`animate-scroll flex min-w-full shrink-0 items-center justify-around gap-8 pr-8 xl:gap-16 xl:pr-16 ${reverse ? 'direction-reverse' : ''}`}>
-          {manifestoItems.map((item: string, index: number) => (
-            <div key={`t2-${index}`} className="flex items-center gap-8 xl:gap-16">
-              <span
-                className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl xl:text-8xl font-bold uppercase text-foreground/25 whitespace-nowrap"
-              >
-                {item}
-              </span>
-              <Separator />
-            </div>
-          ))}
-        </div>
+        {[0, 1].map((track) => (
+          <div key={track} className={`animate-scroll flex min-w-full shrink-0 items-center justify-around gap-8 pr-8 xl:gap-16 xl:pr-16 ${reverse ? 'direction-reverse' : ''}`}>
+            {manifestoItems.map((item: string, index: number) => (
+              <div key={index} className="flex items-center gap-8 xl:gap-16">
+                <span
+                  className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl xl:text-8xl font-bold uppercase text-foreground/25 whitespace-nowrap"
+                >
+                  {item}
+                </span>
+                <Separator />
+              </div>
+            ))}
+          </div>
+        ))}
 
       </div>
 
