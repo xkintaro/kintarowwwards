@@ -49,7 +49,6 @@
   --spacing-container: var(--container-spacing);
   --animate-scroll: scroll 60s linear infinite;
   --animate-hero-column: hero-column 32s linear infinite;
-  --animate-scroll-hint: scroll-hint 2.5s ease-in-out infinite;
 }
 
 @keyframes scroll {
@@ -69,16 +68,6 @@
 
   to {
     transform: translateY(-50%);
-  }
-}
-
-@keyframes scroll-hint {
-  0%, 100% {
-    transform: translateY(0);
-  }
-
-  50% {
-    transform: translateY(100%);
   }
 }
 
