@@ -2,12 +2,13 @@
 
 import { useRef, useState, useCallback } from "react";
 import Image from "next/image";
-import { useScroll, useTransform, useMotionTemplate, motion } from "framer-motion";
+import { useInView, useScroll, useTransform, useMotionTemplate, motion } from "framer-motion";
 import { useLanguage } from "@/providers/language-provider";
 import { ArrowRight, Mouse } from "lucide-react";
 import { ContactModal } from "@/components/modals/contact-modal";
 import { InteractiveParticles } from "@/components/effects/interactive-particles";
 import { RichText } from "@/lib/markdown";
+import { cn } from "@/lib/utils";
 
 const TRACK_1 = [
     "/hero-slider/makise-kurisu-2.webp",
@@ -32,7 +33,10 @@ const COL_2_IMAGES = [...TRACK_2, ...TRACK_2];
 
 export default function Hero() {
     const { content, dict } = useLanguage();
-    const containerRef = useRef<HTMLDivElement>(null);
+    // The hero is sticky, so it always intersects the viewport even when the page
+    // content covers it. This in-flow marker tells us when it can really be seen.
+    const markerRef = useRef<HTMLDivElement>(null);
+    const isUncovered = useInView(markerRef, { initial: true, margin: "200px 0px" });
     const [contactOpen, setContactOpen] = useState(false);
 
     const { scrollY } = useScroll();
@@ -49,28 +53,26 @@ export default function Hero() {
         }
     }, []);
 
+    const pausedClass = !isUncovered && "[animation-play-state:paused]";
+
     return (
+        <>
+        <div ref={markerRef} aria-hidden className="absolute top-0 left-0 h-screen w-px invisible pointer-events-none" />
         <section
-            ref={containerRef}
             className="sticky top-0 h-screen w-full flex flex-col justify-between bg-background px-container md:px-16 pt-28 pb-12 sm:pt-32 sm:pb-16 2xl:pb-24 overflow-hidden"
             id="home"
         >
-            <InteractiveParticles />
+            <InteractiveParticles visibilityRef={markerRef} />
 
             <motion.div
                 style={{ opacity }}
-                className="absolute top-0 right-6 sm:right-12 md:right-16 lg:right-24 xl:right-36 2xl:right-48 bottom-0 h-full w-55 sm:w-65 md:w-85 lg:w-100 xl:w-110 2xl:w-120 flex gap-3 sm:gap-4 px-2 overflow-hidden z-5 pointer-events-none select-none opacity-[0.22] dark:opacity-[0.28] mix-blend-luminosity"
+                className={cn(
+                    "absolute top-0 right-6 sm:right-12 md:right-16 lg:right-24 xl:right-36 2xl:right-48 bottom-0 h-full w-55 sm:w-65 md:w-85 lg:w-100 xl:w-110 2xl:w-120 flex gap-3 sm:gap-4 px-2 overflow-hidden z-5 pointer-events-none select-none opacity-[0.22] dark:opacity-[0.28] mix-blend-luminosity",
+                    !isUncovered && "invisible"
+                )}
             >
                 <div className="max-md:hidden flex-1 h-full overflow-hidden relative">
-                    <motion.div
-                        animate={{ y: ["0%", "-50%"] }}
-                        transition={{
-                            ease: "linear",
-                            duration: 32,
-                            repeat: Infinity
-                        }}
-                        className="flex flex-col gap-3 sm:gap-4 pt-4"
-                    >
+                    <div className={cn("flex flex-col gap-3 sm:gap-4 pt-4 animate-hero-column", pausedClass)}>
                         {COL_1_IMAGES.map((src, idx) => (
                             <div key={idx} className="w-full aspect-3/4 relative overflow-hidden rounded-4xl border border-border/5">
                                 <Image
@@ -83,19 +85,11 @@ export default function Hero() {
                                 />
                             </div>
                         ))}
-                    </motion.div>
+                    </div>
                 </div>
 
                 <div className="max-md:opacity-50 flex-1 h-full overflow-hidden relative">
-                    <motion.div
-                        animate={{ y: ["-50%", "0%"] }}
-                        transition={{
-                            ease: "linear",
-                            duration: 32,
-                            repeat: Infinity
-                        }}
-                        className="flex flex-col gap-3 sm:gap-4 pt-4"
-                    >
+                    <div className={cn("flex flex-col gap-3 sm:gap-4 pt-4 animate-hero-column direction-reverse", pausedClass)}>
                         {COL_2_IMAGES.map((src, idx) => (
                             <div key={idx} className="w-full aspect-3/4 relative overflow-hidden rounded-4xl border border-border/5">
                                 <Image
@@ -108,7 +102,7 @@ export default function Hero() {
                                 />
                             </div>
                         ))}
-                    </motion.div>
+                    </div>
                 </div>
 
                 <div className="absolute inset-0 bg-linear-to-t from-background via-transparent to-background pointer-events-none z-10" />
@@ -128,17 +122,7 @@ export default function Hero() {
 
                     <div className="flex flex-col items-center gap-4">
                         <div className="w-px h-12 bg-border relative overflow-hidden">
-                            <motion.div
-                                className="absolute top-0 left-0 w-full h-1/2 bg-foreground"
-                                animate={{
-                                    y: ["0%", "100%", "0%"]
-                                }}
-                                transition={{
-                                    duration: 2.5,
-                                    repeat: Infinity,
-                                    ease: "easeInOut"
-                                }}
-                            />
+                            <div className={cn("absolute top-0 left-0 w-full h-1/2 bg-foreground animate-scroll-hint", pausedClass)} />
                         </div>
                         <span className="text-[9px] font-mono tracking-[0.3em] uppercase text-muted-foreground [writing-mode:vertical-lr]">
                             {dict.scrollDown}
@@ -193,5 +177,6 @@ export default function Hero() {
 
             <ContactModal open={contactOpen} onOpenChange={setContactOpen} />
         </section>
+        </>
     );
 }

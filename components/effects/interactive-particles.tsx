@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, type RefObject } from "react";
 
 class Particle {
     x: number;
@@ -10,7 +10,8 @@ class Particle {
     baseVx: number;
     baseVy: number;
     radius: number;
-    alpha: number;
+    lightFill: string;
+    darkFill: string;
 
     constructor(w: number, h: number, dpr: number) {
         this.x = Math.random() * w;
@@ -20,7 +21,9 @@ class Particle {
         this.vx = this.baseVx;
         this.vy = this.baseVy;
         this.radius = (Math.random() * 1.5 + 0.5) * dpr;
-        this.alpha = Math.random() * 0.5 + 0.15;
+        const alpha = Math.random() * 0.5 + 0.15;
+        this.lightFill = `rgba(0, 0, 0, ${alpha})`;
+        this.darkFill = `rgba(255, 255, 255, ${alpha})`;
     }
 
     update(w: number, h: number, mouse: { x: number; y: number; radius: number }, dpr: number) {
@@ -70,14 +73,17 @@ class Particle {
     draw(ctx: CanvasRenderingContext2D, isDark: boolean) {
         ctx.beginPath();
         ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
-        ctx.fillStyle = isDark
-            ? `rgba(255, 255, 255, ${this.alpha})`
-            : `rgba(0, 0, 0, ${this.alpha})`;
+        ctx.fillStyle = isDark ? this.darkFill : this.lightFill;
         ctx.fill();
     }
 }
 
-export function InteractiveParticles() {
+interface InteractiveParticlesProps {
+    /** Element whose visibility drives the loop; defaults to the canvas itself. */
+    visibilityRef?: RefObject<HTMLElement | null>;
+}
+
+export function InteractiveParticles({ visibilityRef }: InteractiveParticlesProps) {
     const canvasRef = useRef<HTMLCanvasElement>(null);
     const mouseRef = useRef({ x: -1000, y: -1000, radius: 150 });
 
@@ -108,8 +114,13 @@ export function InteractiveParticles() {
             cachedRect = canvas.getBoundingClientRect();
             cachedDpr = Math.min(window.devicePixelRatio || 1, 2);
 
-            canvas.width = cachedRect.width * cachedDpr;
-            canvas.height = cachedRect.height * cachedDpr;
+            const width = Math.floor(cachedRect.width * cachedDpr);
+            const height = Math.floor(cachedRect.height * cachedDpr);
+            // Mobile browsers fire resize when the URL bar toggles; keep the particles then.
+            if (particles.length && canvas.width === width && canvas.height === height) return;
+
+            canvas.width = width;
+            canvas.height = height;
 
             mouseRef.current.radius = 140 * cachedDpr;
 
@@ -169,9 +180,9 @@ export function InteractiveParticles() {
                     stopLoop();
                 }
             },
-            { threshold: 0 }
+            { threshold: 0, rootMargin: "200px 0px" }
         );
-        visibilityObserver.observe(canvas);
+        visibilityObserver.observe(visibilityRef?.current ?? canvas);
 
         const handleMouseMove = (e: MouseEvent) => {
             mouseRef.current.x = (e.clientX - cachedRect.left) * cachedDpr;
@@ -197,7 +208,7 @@ export function InteractiveParticles() {
             visibilityObserver.disconnect();
             themeObserver.disconnect();
         };
-    }, []);
+    }, [visibilityRef]);
 
     return (
         <canvas
